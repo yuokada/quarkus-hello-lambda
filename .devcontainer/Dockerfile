@@ -45,15 +45,6 @@ RUN curl -fsSL https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/bi
     && ln -s /opt/apache-maven-${MAVEN_VERSION} /opt/maven \
     && ln -s /opt/maven/bin/mvn /usr/local/bin/mvn
 
-# Install AWS SAM CLI (pinned version for reproducible builds, supports both amd64 and arm64)
-ARG SAM_CLI_VERSION=1.176.0
-RUN ARCH=$(dpkg --print-architecture) && \
-    if [ "$ARCH" = "arm64" ]; then SAM_ARCH="arm64"; else SAM_ARCH="x86_64"; fi && \
-    curl -fsSL "https://github.com/aws/aws-sam-cli/releases/download/v${SAM_CLI_VERSION}/aws-sam-cli-linux-${SAM_ARCH}.zip" -o /tmp/sam.zip \
-    && unzip /tmp/sam.zip -d /tmp/sam \
-    && /tmp/sam/install \
-    && rm -rf /tmp/sam /tmp/sam.zip
-
 # Install AWS CLI v2 (supports both amd64 and arm64)
 RUN ARCH=$(dpkg --print-architecture) && \
     if [ "$ARCH" = "arm64" ]; then AWS_ARCH="aarch64"; else AWS_ARCH="x86_64"; fi && \

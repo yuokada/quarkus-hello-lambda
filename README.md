@@ -30,7 +30,7 @@ The Serverless Application Model Command Line Interface (SAM CLI) is an extensio
 
 To use the SAM CLI, you need the following tools.
 
-* SAM CLI (project version: `uv run --locked sam`) - [Install the SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html)
+* SAM CLI — install [mise](https://mise.jdx.dev/getting-started.html), then run `mise trust` and `mise install` in the repository root. Use `mise exec -- sam` when mise is not activated in your shell.
 * Java 25 (JDK 25) - [Install Amazon Corretto 25](https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html)
 * Docker - [Install Docker community edition](https://hub.docker.com/search/?type=edition&offering=community)
 
@@ -133,7 +133,7 @@ Dev Container を使用しない場合は、以下のツールを手動でイン
 - 前提ツール
   - Java 25 (JDK 25)
   - Docker
-  - AWS SAM CLI
+  - AWS SAM CLI（リポジトリ直下で `mise trust`、`mise install` を実行）
 
 - 基本コマンド
   - ビルド: `make build` または `sam build`

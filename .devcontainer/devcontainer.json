@@ -5,6 +5,7 @@
         "context": "."
     },
     "features": {
+        "ghcr.io/devcontainers-extra/features/mise:1": {},
         "ghcr.io/devcontainers/features/docker-in-docker:2": {
             "version": "latest",
             "moby": true
@@ -36,6 +37,6 @@
         "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
     ],
     "workspaceFolder": "/workspace",
-    "postCreateCommand": "if [ -d HelloWorldFunction ]; then cd HelloWorldFunction && ./mvnw dependency:resolve; else echo 'HelloWorldFunction directory not found, skipping dependency resolution'; fi",
+    "postCreateCommand": "mise trust && mise install && if [ -d HelloWorldFunction ]; then cd HelloWorldFunction && ./mvnw dependency:resolve; else echo 'HelloWorldFunction directory not found, skipping dependency resolution'; fi",
     "remoteUser": "vscode"
 }
