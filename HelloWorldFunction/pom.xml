@@ -10,16 +10,16 @@
   <properties>
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
     <failsafe.useModulePath>false</failsafe.useModulePath>
-    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-    <quarkus.platform.version>3.27.2</quarkus.platform.version>
+    <quarkus.platform.version>3.40.2.1</quarkus.platform.version>
     <skipITs>true</skipITs>
     <surefire-plugin.version>3.6.1</surefire-plugin.version>
     <spotless.plugin.version>3.10.4</spotless.plugin.version>
-    <google-java-format.version>1.28.0</google-java-format.version>
+    <google-java-format.version>2.0.0</google-java-format.version>
     <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
     <checkstyle.version>12.3.1</checkstyle.version>
     <jacoco.version>0.8.15</jacoco.version>
@@ -75,7 +75,7 @@
     -->
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-junit5</artifactId>
+      <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -99,7 +99,7 @@
           </dependency>
         </dependencies>
         <configuration>
-          <encoding>UTF-8</encoding>
+          <inputEncoding>${project.build.sourceEncoding}</inputEncoding>
           <consoleOutput>true</consoleOutput>
           <failOnViolation>true</failOnViolation>
           <includeTestSourceDirectory>true</includeTestSourceDirectory>
@@ -176,7 +176,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>${surefire-plugin.version}</version>
         <configuration>
-          <argLine>${argLine}</argLine>
+          <argLine>@{argLine}</argLine>
           <systemPropertyVariables>
             <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
             <maven.home>${maven.home}</maven.home>
@@ -196,7 +196,7 @@
           </execution>
         </executions>
         <configuration>
-          <argLine>${argLine}</argLine>
+          <argLine>@{argLine}</argLine>
           <systemPropertyVariables>
             <native.image.path>${project.build.directory}/${project.build.finalName}-runner
             </native.image.path>

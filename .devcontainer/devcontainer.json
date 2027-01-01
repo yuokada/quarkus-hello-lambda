@@ -22,7 +22,7 @@
             "settings": {
                 "java.configuration.runtimes": [
                     {
-                        "name": "JavaSE-17",
+                        "name": "JavaSE-25",
                         "path": "/opt/graalvm",
                         "default": true
                     }

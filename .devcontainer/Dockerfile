@@ -24,28 +24,29 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Install GraalVM Community Edition with native-image (supports both amd64 and arm64)
-ARG GRAALVM_VERSION=17.0.9
+ARG GRAALVM_VERSION=25.6.5.1
+ARG GRAALVM_JDK_VERSION=25i6-25.0.5.1
 ARG TARGETARCH
 RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo "aarch64" || echo "x64") && \
-    GRAALVM_PKG="graalvm-community-jdk-${GRAALVM_VERSION}_linux-${ARCH}_bin.tar.gz" && \
-    curl -fsSL "https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-${GRAALVM_VERSION}/${GRAALVM_PKG}" \
-    | tar -xzf - -C /opt && \
-    mv /opt/graalvm-community-openjdk-${GRAALVM_VERSION}* /opt/graalvm
+    GRAALVM_PKG="graalvm-community-jdk-${GRAALVM_JDK_VERSION}_linux-${ARCH}_bin.tar.gz" && \
+    mkdir -p /opt/graalvm && \
+    curl -fsSL "https://github.com/graalvm/graalvm-ce-builds/releases/download/graal-${GRAALVM_VERSION}/${GRAALVM_PKG}" \
+    | tar -xzf - --strip-components=1 -C /opt/graalvm
 
 # Set GraalVM environment variables
 ENV JAVA_HOME=/opt/graalvm
 ENV GRAALVM_HOME=/opt/graalvm
 ENV PATH="${GRAALVM_HOME}/bin:${PATH}"
 
-# Install Maven 3.9.x
-ARG MAVEN_VERSION=3.9.9
+# Install Maven 3.10.x
+ARG MAVEN_VERSION=3.10.3
 RUN curl -fsSL https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz \
     | tar -xzf - -C /opt \
     && ln -s /opt/apache-maven-${MAVEN_VERSION} /opt/maven \
     && ln -s /opt/maven/bin/mvn /usr/local/bin/mvn
 
 # Install AWS SAM CLI (pinned version for reproducible builds, supports both amd64 and arm64)
-ARG SAM_CLI_VERSION=1.133.0
+ARG SAM_CLI_VERSION=1.176.0
 RUN ARCH=$(dpkg --print-architecture) && \
     if [ "$ARCH" = "arm64" ]; then SAM_ARCH="arm64"; else SAM_ARCH="x86_64"; fi && \
     curl -fsSL "https://github.com/aws/aws-sam-cli/releases/download/v${SAM_CLI_VERSION}/aws-sam-cli-linux-${SAM_ARCH}.zip" -o /tmp/sam.zip \

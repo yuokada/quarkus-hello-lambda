@@ -15,7 +15,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       Handler: io.quarkus.amazon.lambda.runtime.QuarkusStreamHandler::handleRequest
-      Runtime: java17
+      Runtime: java25
       CodeUri: HelloWorldFunction
       Architectures:
         - arm64

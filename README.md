@@ -30,9 +30,8 @@ The Serverless Application Model Command Line Interface (SAM CLI) is an extensio
 
 To use the SAM CLI, you need the following tools.
 
-* SAM CLI - [Install the SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html)
-* Java 17 (JDK 17) - [Install the Java 17](https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html)
-* Maven 3.9+ - [Install Maven](https://maven.apache.org/install.html)
+* SAM CLI (project version: `uv run --locked sam`) - [Install the SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html)
+* Java 25 (JDK 25) - [Install Amazon Corretto 25](https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html)
 * Docker - [Install Docker community edition](https://hub.docker.com/search/?type=edition&offering=community)
 
 To build and deploy your application for the first time, run the following in your shell:
@@ -122,8 +121,8 @@ VS Code と Docker があれば、Dev Container を使って統一された開�
 3. コマンドパレットから「Dev Containers: Reopen in Container」を実行
 
 Dev Container には以下が含まれています：
-- GraalVM Community Edition (Java 17) — ネイティブビルド対応
-- Maven 3.9.x
+- GraalVM Community Edition (Java 25) — ネイティブビルド対応
+- Maven 3.10.3
 - AWS CLI / SAM CLI
 - Docker-in-Docker
 
@@ -132,8 +131,7 @@ Dev Container には以下が含まれています：
 Dev Container を使用しない場合は、以下のツールを手動でインストールしてください。
 
 - 前提ツール
-  - Java 17 (JDK 17)
-  - Maven 3.9+
+  - Java 25 (JDK 25)
   - Docker
   - AWS SAM CLI
 
@@ -176,7 +174,7 @@ Dev Container を使用しない場合は、以下のツールを手動でイン
 
 ## CI のビルド
 
-- CI は JDK 17 + Maven で以下を実行します。
+- CI は JDK 25 + Maven で以下を実行します。
   - `cd HelloWorldFunction && ./mvnw -B verify`
   - `cd HelloWorldFunction && ./mvnw -B package`
 
@@ -187,14 +185,13 @@ Dev Container を使用しない場合は、以下のツールを手動でイン
 ARM64 (AWS Graviton2) プロセッサを選択した理由:
 
 - **コスト**: x86_64 比で約20%の価格削減
-- **パフォーマンス**: Java 17 は ARM64 で最適化されており、同等以上のパフォーマンスを発揮
 - **消費電力**: 省電力設計によりサステナビリティに貢献
 
 ### メモリ (MemorySize: 256)
 
 256MB を選択した理由:
 
-- Java 17 + Quarkus のシンプルな Hello World アプリケーションに適切なサイズ
+- Java 25 + Quarkus のシンプルな Hello World アプリケーションに適切なサイズ
 - Lambda はメモリ設定に比例して CPU リソースも割り当てられるため、起動時間とのバランスを考慮
 - 128MB では起動時間が長くなり、512MB 以上ではコスト増加に見合う効果が薄い
 
